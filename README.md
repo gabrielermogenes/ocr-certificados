@@ -2,23 +2,34 @@
 
 # 🔎 OCR Certificados
 
-### Scanner inteligente de certificados com Python, OCR e geração automática de relatórios em Excel
+**Aponte o certificado para a câmera e a conferência se faz.**
 
-<img src="assets/ocr-certificados-banner.png" alt="Banner do projeto OCR Certificados" width="760">
+Lê o nome com OCR, compara com a lista e gera o relatório em Excel.
 
-<br>
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![Tesseract OCR](https://img.shields.io/badge/Tesseract_OCR-2D6DB5?style=for-the-badge)
+![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge)
+![Licença MIT](https://img.shields.io/badge/Licença-MIT-2ea44f?style=for-the-badge)
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-Visão%20Computacional-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![Tesseract OCR](https://img.shields.io/badge/Tesseract-OCR-2D6DB5?style=for-the-badge)
-![Excel](https://img.shields.io/badge/Excel-Relatórios-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)
-![License](https://img.shields.io/badge/Licença-MIT-success?style=for-the-badge)
+<img src="assets/ocr-certificados-banner.png" alt="Banner do OCR Certificados" width="760">
 
 </div>
 
----
+## Sumário
 
-## ✨ Sobre o projeto
+- [Sobre o projeto](#sobre-o-projeto)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como funciona por dentro](#como-funciona-por-dentro)
+- [Como rodar no seu computador](#como-rodar-no-seu-computador)
+- [Relatório gerado](#relatório-gerado)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Segurança e privacidade](#segurança-e-privacidade)
+- [Próximos passos](#próximos-passos)
+- [Licença e autor](#licença-e-autor)
+
+## Sobre o projeto
 
 O **OCR Certificados** é uma aplicação desktop desenvolvida em Python para automatizar a conferência de certificados.
 
@@ -32,9 +43,37 @@ Ao final do processo, a aplicação gera um relatório em Excel com os participa
 
 A proposta é reduzir o trabalho manual, aumentar a velocidade da conferência e diminuir a possibilidade de erros durante a validação de grandes volumes de certificados.
 
----
 
-## 🎯 Problema resolvido
+## Funcionalidades
+
+- Leitura de certificados pela webcam;
+- reconhecimento de texto com OCR;
+- carregamento de nomes por planilha Excel;
+- inserção manual de nomes;
+- comparação de nomes reconhecidos;
+- identificação de certificados encontrados;
+- detecção de registros duplicados;
+- identificação de participantes faltantes;
+- acompanhamento dos resultados em tempo real;
+- geração automática do arquivo `resultado.xlsx`;
+- interface gráfica desktop;
+- funcionamento local e offline.
+
+
+## Tecnologias
+
+| Tecnologia | Finalidade |
+|---|---|
+| **Python** | Linguagem principal |
+| **OpenCV** | Captura e processamento de imagens |
+| **Tesseract OCR** | Reconhecimento de texto |
+| **Pytesseract** | Integração entre Python e Tesseract |
+| **Pandas** | Leitura e manipulação de dados |
+| **OpenPyXL** | Criação do relatório em Excel |
+| **Tkinter** | Interface gráfica da aplicação |
+
+
+## Como funciona por dentro
 
 Conferir certificados manualmente pode exigir muito tempo, principalmente quando existem dezenas ou centenas de participantes.
 
@@ -54,55 +93,10 @@ flowchart LR
     H --> I
 ```
 
----
 
-## 🚀 Funcionalidades
+## Como rodar no seu computador
 
-- Leitura de certificados pela webcam;
-- reconhecimento de texto com OCR;
-- carregamento de nomes por planilha Excel;
-- inserção manual de nomes;
-- comparação de nomes reconhecidos;
-- identificação de certificados encontrados;
-- detecção de registros duplicados;
-- identificação de participantes faltantes;
-- acompanhamento dos resultados em tempo real;
-- geração automática do arquivo `resultado.xlsx`;
-- interface gráfica desktop;
-- funcionamento local e offline.
-
----
-
-## 🧰 Tecnologias utilizadas
-
-| Tecnologia | Finalidade |
-|---|---|
-| **Python** | Linguagem principal |
-| **OpenCV** | Captura e processamento de imagens |
-| **Tesseract OCR** | Reconhecimento de texto |
-| **Pytesseract** | Integração entre Python e Tesseract |
-| **Pandas** | Leitura e manipulação de dados |
-| **OpenPyXL** | Criação do relatório em Excel |
-| **Tkinter** | Interface gráfica da aplicação |
-
----
-
-## 📁 Estrutura do projeto
-
-```text
-ocr-certificados/
-├── assets/
-│   └── ocr-certificados-banner.png
-├── scanner.py
-├── requirements.txt
-├── README.md
-├── LICENSE
-└── .gitignore
-```
-
----
-
-## ⚙️ Pré-requisitos
+**Pré-requisitos**
 
 Antes de executar o projeto, tenha instalado:
 
@@ -111,9 +105,6 @@ Antes de executar o projeto, tenha instalado:
 - uma webcam funcional;
 - Git, caso queira clonar o repositório.
 
----
-
-## 📥 Instalação
 
 ### 1. Clone o repositório
 
@@ -161,9 +152,8 @@ pytesseract.pytesseract.tesseract_cmd = (
 )
 ```
 
----
 
-## ▶️ Como usar
+### Como usar
 
 ### 1. Inicie a aplicação
 
@@ -198,9 +188,10 @@ Clique em **Parar** quando terminar.
 
 A aplicação salvará o relatório em Excel automaticamente.
 
----
 
-## 📊 Relatório gerado
+> O código procura o Tesseract na pasta `tesseract/` ao lado do `scanner.py`. Se você instalou em outro lugar, ajuste o caminho no início do arquivo.
+
+## Relatório gerado
 
 O arquivo `resultado.xlsx` organiza o processo em categorias como:
 
@@ -210,9 +201,22 @@ O arquivo `resultado.xlsx` organiza o processo em categorias como:
 | **Duplicados** | Certificados reconhecidos mais de uma vez |
 | **Faltantes** | Nomes da lista que não foram localizados |
 
----
 
-## 🔒 Privacidade e segurança
+## Estrutura de pastas
+
+```text
+ocr-certificados/
+├── assets/
+│   └── ocr-certificados-banner.png
+├── scanner.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+└── .gitignore
+```
+
+
+## Segurança e privacidade
 
 Este repositório não deve conter:
 
@@ -225,9 +229,8 @@ Este repositório não deve conter:
 
 Para testes e demonstrações públicas, utilize somente dados fictícios.
 
----
 
-## 🗺️ Próximas melhorias
+## Próximos passos
 
 - [ ] melhorar a precisão da comparação de nomes;
 - [ ] adicionar histórico de leituras;
@@ -239,47 +242,8 @@ Para testes e demonstrações públicas, utilize somente dados fictícios.
 - [ ] criar uma versão web;
 - [ ] adicionar suporte a outros modelos de certificado.
 
----
+## Licença e autor
 
-## 🤝 Contribuições
+Distribuído sob a licença [MIT](LICENSE).
 
-Contribuições são bem-vindas.
-
-1. Faça um fork do projeto;
-2. crie uma branch:
-
-```bash
-git checkout -b feature/minha-melhoria
-```
-
-3. faça suas alterações;
-4. realize o commit:
-
-```bash
-git commit -m "Adiciona nova funcionalidade"
-```
-
-5. envie a branch:
-
-```bash
-git push origin feature/minha-melhoria
-```
-
-6. abra um Pull Request.
-
----
-
-## 👨‍💻 Autor
-
-Desenvolvido por **Gabriel Ermogenes**.
-
-[![GitHub](https://img.shields.io/badge/GitHub-gabrielermogenes-181717?style=for-the-badge&logo=github)](https://github.com/gabrielermogenes)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Gabriel%20Ermogenes-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/devgabrielermogenes/)
-
----
-
-<div align="center">
-
-### ⭐ Caso este projeto tenha sido útil, considere deixar uma estrela no repositório.
-
-</div>
+Feito por **Gabriel Ermogenes**: [GitHub](https://github.com/gabrielermogenes) · [LinkedIn](https://www.linkedin.com/in/devgabrielermogenes)
